@@ -1,0 +1,8 @@
+git init
+git branch -M main
+git add .
+git commit -m "chore: initial import of Trainer Bot 1.0.0"
+git remote add origin https://github.com/sammynguyenn/trainer-bot.git
+git push -u origin main
+git tag -a v1.0.0 -m "Trainer Bot 1.0.0"
+git push origin v1.0.0
