@@ -1,0 +1,83 @@
+## About this project
+
+Trainer Bot is a single userscript that adds a control panel and a set of client-side automations to
+the browser game at `play.playkuro.com`. It is one file, about 1,900 lines, with no dependencies, no
+build step, no bundler, no `@require`, and no network traffic. What ships is what you read.
+
+It exists because the interesting part of a browser game is the client, and the client is only
+legible when something exercises it. A trainer is a forcing function: to make a target lock work you
+have to understand how the game represents mobs; to make a teleport work you have to understand its
+coordinate model and foothold lookup; to make a damage multiplier work you have to parse its wire
+format. Every feature here started as a question about the runtime and ended as code that answers it.
+The result is useful to play with and, more to the point, useful to read.
+
+### What it actually does
+
+The script attaches to the game's own transport, movement and input layers from inside the page. It
+resolves outgoing packet opcodes from known header offsets, ranks live mobs by HP ratio into a reused
+node pool, teleports onto the chosen hitbox through the game's own `setActive` call, and presses keys
+through the skill API with synthetic events as a fallback. Around that core sit five independent
+automations — target lock, mob vacuum, TP-synced attack, mana drinking, channel hopping — plus two
+packet utilities, a damage rewriter and a damage suppressor. Each one is separately switchable, and
+each one runs fine on its own.
+
+None of it is done by looking at the screen. There is no image recognition, no coordinate clicking and
+no OCR, so the whole thing is indifferent to your resolution, your UI theme, your camera zoom and your
+window size. It breaks when the game's data model changes, not when you resize a window.
+
+### Who it is for
+
+- **People learning browser game internals.** The hook, the packet layer, the targeting loop and the
+  input synthesis are all ordinary, readable JavaScript doing unusual things to a real application.
+- **People who want to tune rather than trust.** Every number is exposed in the HUD, clamped to a
+  hard range, and documented in `docs/CONFIGURATION.md`.
+- **Contributors.** The invariants in `docs/ARCHITECTURE.md` are short and specific, and CI enforces
+  the style floor.
+
+It is not aimed at people who want a one-click install with nothing to configure. The default scan
+codes are a guess at one build; you will need to set your own.
+
+### Design principles
+
+1. **Readable over clever.** Named constants, early returns, one job per function, no minification.
+   A reader should be able to follow the teleport path from `tpTick` to `flushMovement` without
+   guessing.
+2. **Degrade, never throw.** Every access to a game object is optional-chained and wrapped. A missing
+   property disables a feature; it does not break the loop or the page.
+3. **Stay in your lane.** The script mutates only what it must: outbound attack bytes, mob
+   coordinates, the player's own position and facing, and its own DOM. It never touches the save, the
+   inventory or the account.
+4. **Bounded by construction.** Configuration is sanitised and clamped on both write and load, so a
+   bad paste cannot wedge the timers.
+5. **Reversible.** Every press has a release, every timer has a stop, and **Pause All** returns the
+   client to its own behaviour.
+6. **Honest about uncertainty.** Diagnostics report what is missing rather than pretending. A feature
+   that cannot run says so in the HUD.
+
+### What it deliberately does not do
+
+- No network requests, telemetry, analytics or remote assets.
+- No pixel reading, screen scraping or coordinate clicking.
+- No bundled game files, sprites or packet captures.
+- No login automation, multi-client management or server component.
+- No persistence beyond one `localStorage` key.
+- No attempt to hide from the operator.
+
+### A note on the name
+
+The project was published as **COCAINE BY @SAMMY** and is now **Trainer Bot**. The rename is
+backwards compatible: `window.__kuroProbe` still resolves to the same probe object as
+`window.__trainerBot`, and a config stored under `kuroBotCfg` is migrated once to `trainerBotCfg`.
+See [Upgrading](#upgrading-from-cocaine-by-sammy).
+
+### Where to start reading
+
+If you are here to learn rather than to farm, this order works:
+
+1. `docs/ARCHITECTURE.md` — the layers, the invariants, the module map.
+2. `processOutgoing` and `installChannelHook` — how the transport hook and opcode dispatch work.
+3. `evaluate` and `tpTick` — the ranking loop and the teleport path.
+4. `docs/CONFIGURATION.md` — every tunable, with the reasoning behind its clamp.
+5. The source, top to bottom.
+
+If you are here to play, skip to [Install](#install).
