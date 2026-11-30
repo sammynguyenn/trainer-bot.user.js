@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Install help
+    url: https://github.com/sammynguyenn/trainer-bot/blob/main/docs/INSTALL.md
+    about: Setup steps for Tampermonkey and Violentmonkey
+  - name: Troubleshooting
+    url: https://github.com/sammynguyenn/trainer-bot/blob/main/docs/TROUBLESHOOTING.md
+    about: Check here before opening an issue
+  - name: Disclaimer
+    url: https://github.com/sammynguyenn/trainer-bot/blob/main/DISCLAIMER.md
+    about: Educational purpose, ownership and license scope
