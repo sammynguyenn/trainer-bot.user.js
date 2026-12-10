@@ -1,0 +1,20 @@
+cd ~/path/to/trainer-bot.user.js
+
+# confirm you're on main and clean
+git switch main && git status --short
+
+git add -A
+git commit -m "fix(meta): point update URLs at the real repo path; add @noframes and @icon
+
+@updateURL and @downloadURL referenced sammynguyenn/trainer-bot, which 404s,
+so v1.0.0 installs could never auto-update.
+
+Release-As: 4.1.0"
+
+git tag -a v4.1.0 -m "v4.1.0"
+git push origin main --follow-tags
+
+gh release create v4.1.0 trainer-bot.user.js \
+  --title "v4.1.0 — god mode switches off, routing fix, lag-hack payload copy" \
+  --notes-file .github/release-body.md \
+  --latest
