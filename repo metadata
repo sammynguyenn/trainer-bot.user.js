@@ -1,0 +1,4 @@
+gh repo edit --description "Kuro automation harness — wall vac, TP lock, god mode, damage multiplier, radar, spawn control. Single userscript, no build step." \
+  --add-topic userscript --add-topic tampermonkey --add-topic maplestory \
+  --add-topic playkuro --add-topic automation --add-topic game-bot \
+  --add-topic greasemonkey --add-topic userscript-hack
