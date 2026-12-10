@@ -1,19 +1,20 @@
 /* eslint-env browser, greasemonkey */
 // ==UserScript==
 // @name         Trainer Bot
-// @namespace    https://github.com/sammynguyenn/trainer-bot
-// @version      1.0.0
-// @author       sammy-dev
+// @namespace    https://github.com/sammynguyenn/trainer-bot.user.js
+// @version      4.1.0
+// @author       sammynguyenn
 // @license      MIT
-// @copyright    2026 sammy-dev (script source only)
-// @description  Trainer Bot — persistent-lock lowest-HP auto-TP with integrated sweep, TP-synced attack, humanised jitter, hook watchdog, pooled hot paths, opcode-aware packet dedupe and navigation-proof chat submit. Coexists with KURO BROWSER UNLOCK.
-// @homepageURL  https://github.com/sammynguyenn/trainer-bot
-// @supportURL   https://github.com/sammynguyenn/trainer-bot/issues
-// @updateURL    https://raw.githubusercontent.com/sammynguyenn/trainer-bot/main/trainer-bot.user.js
-// @downloadURL  https://raw.githubusercontent.com/sammynguyenn/trainer-bot/main/trainer-bot.user.js
-// @match        https://play.playkuro.com/*
+// @copyright    2026 sammynguyenn (script source only)
+// @description  Kuro automation harness — wall vac, TP lock, authoritative god, damage multiplier, lag hack, radar, spawn control, NPC/quest automation. 60 Hz scheduler.
+// @icon         https://raw.githubusercontent.com/sammynguyenn/trainer-bot.user.js/main/assets/icon-128.png
+// @homepageURL  https://github.com/sammynguyenn/trainer-bot.user.js
+// @supportURL   https://github.com/sammynguyenn/trainer-bot.user.js/issues
+// @updateURL    https://raw.githubusercontent.com/sammynguyenn/trainer-bot.user.js/main/trainer-bot.user.js
+// @downloadURL  https://raw.githubusercontent.com/sammynguyenn/trainer-bot.user.js/main/trainer-bot.user.js
 // @match        https://*.playkuro.com/*
 // @run-at       document-start
+// @noframes
 // @grant        none
 // ==/UserScript==
 
@@ -34,9 +35,9 @@
 (function () {
   'use strict';
 
-  const VERSION = '1.0.0';
-  const UPDATED_AT = '2026-11-30';
-  const TAG = `[TRAINER BOT v${VERSION}]`;
+ const VERSION = '4.1.0';
+const UPDATED_AT = '2026-12-10';
+const AUTHOR = 'sammynguyenn';
   const START_AT = performance.now();
 
   const STORAGE_KEY = 'trainerBotCfg';
